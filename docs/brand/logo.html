@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- GolfDisk logo (256x256, transparent corners). Rendered to logo.png by scripts/make_brand.ps1. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Sarabun; font-weight: 700; src: url("../../crates/app/assets/fonts/Sarabun-Bold.ttf"); }
+  html, body { margin: 0; width: 256px; height: 256px; overflow: hidden; background: transparent; }
+  body { position: relative; }   /* headless Edge has a minimum window width: anchor to the body */
+  .logo {
+    position: absolute; inset: 16px; border-radius: 56px; display: grid; place-items: center;
+    background: linear-gradient(145deg, #38bdf8, #0369a1);
+    font-family: Sarabun, sans-serif; font-weight: 700; font-size: 150px; line-height: 1; color: #fff;
+  }
+  .ring {            /* a small "disk usage" ring in the corner */
+    position: absolute; right: 30px; bottom: 30px; width: 54px; height: 54px; border-radius: 50%;
+    background: conic-gradient(#4ade80 0 72%, rgba(255, 255, 255, .35) 72% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 15px, #000 16px);
+            mask: radial-gradient(circle, transparent 15px, #000 16px);
+  }
+</style>
+</head>
+<body><div class="logo">G</div><div class="ring"></div></body>
+</html>

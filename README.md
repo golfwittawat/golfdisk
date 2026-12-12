@@ -1,16 +1,45 @@
-# GolfDisk — ดูว่าอะไรกินพื้นที่ดิสก์ แล้วเคลียร์ได้อย่างปลอดภัย
+<p align="center">
+  <img src="docs/brand/logo.png" width="112" alt="GolfDisk logo">
+</p>
 
-**GolfDisk** คือโปรแกรมฟรีสำหรับ Windows ที่ช่วยตอบคำถามว่า
-**"ดิสก์เต็มเพราะอะไร?"** — บอกว่าโฟลเดอร์ไหน ไฟล์ไหน กินพื้นที่มากที่สุด
-หาไฟล์ซ้ำที่เก็บไว้หลายที่ แล้วช่วยลบหรือย้ายออกได้อย่างปลอดภัย
+<h1 align="center">GolfDisk</h1>
 
-*A free Windows disk space analyzer: find what fills your drive, find duplicate files, and clean up safely. Thai and English UI.*
+<p align="center">
+  <b>ดิสก์เต็มเพราะอะไร? รู้ได้ในคลิกเดียว</b><br>
+  โปรแกรมฟรีสำหรับ Windows · หาโฟลเดอร์ใหญ่ · หาไฟล์ซ้ำ · เคลียร์พื้นที่อย่างปลอดภัย · ภาษาไทย<br>
+  <sub><i>Free Windows disk space analyzer: find what fills your drive, find duplicate files, clean up safely. Thai &amp; English.</i></sub>
+</p>
 
-![หน้าขนาดโฟลเดอร์](docs/screens/guide/folders.png)
+<p align="center">
+  <a href="https://github.com/golfwittawat/golfdisk/releases/latest"><img src="https://img.shields.io/github/v/release/golfwittawat/golfdisk?label=version&color=0369a1" alt="version"></a>
+  <a href="https://github.com/golfwittawat/golfdisk/releases"><img src="https://img.shields.io/github/downloads/golfwittawat/golfdisk/total?color=16a34a" alt="downloads"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/UI-Thai%20%7C%20English-38bdf8" alt="Thai | English">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b" alt="MIT license"></a>
+</p>
 
-[**⬇ ดาวน์โหลดตัวติดตั้ง (GolfDisk-Setup-0.1.0.exe)**](https://github.com/golfwittawat/golfdisk/releases/latest/download/GolfDisk-Setup-0.1.0.exe)
-· [แบบพกพา ไม่ต้องติดตั้ง (.zip)](https://github.com/golfwittawat/golfdisk/releases/latest/download/GolfDisk-0.1.0-portable.zip)
-· [ทุกเวอร์ชัน](https://github.com/golfwittawat/golfdisk/releases)
+<p align="center">
+  <a href="https://github.com/golfwittawat/golfdisk/releases/latest/download/GolfDisk-Setup-0.1.0.exe"><img src="https://img.shields.io/badge/Download-GolfDisk%20for%20Windows-0369a1?style=for-the-badge&logo=windows&logoColor=white" alt="Download GolfDisk for Windows" height="44"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/golfwittawat/golfdisk/releases/latest/download/GolfDisk-Setup-0.1.0.exe">ตัวติดตั้ง (.exe)</a> ·
+  <a href="https://github.com/golfwittawat/golfdisk/releases/latest/download/GolfDisk-0.1.0-portable.zip">แบบพกพา ไม่ต้องติดตั้ง (.zip)</a> ·
+  <a href="https://github.com/golfwittawat/golfdisk/releases">ทุกเวอร์ชัน</a>
+</p>
+
+<p align="center">
+  <img src="docs/brand/banner.png" alt="GolfDisk: ดิสก์เต็มเพราะอะไร? รู้ได้ในคลิกเดียว" width="100%">
+</p>
+
+## ภาพหน้าจอ
+
+| ☀️ ธีมสว่าง | 🌙 ธีมมืด |
+|:---:|:---:|
+| <img src="docs/screens/guide/folders.png" alt="ขนาดโฟลเดอร์ (สว่าง)"><br><sub>ขนาดโฟลเดอร์ — เห็นทันทีว่าโฟลเดอร์ไหนกินที่</sub> | <img src="docs/screens/dark/folders.png" alt="ขนาดโฟลเดอร์ (มืด)"><br><sub>ขนาดโฟลเดอร์ ธีมมืด</sub> |
+| <img src="docs/screens/guide/dups.png" alt="ไฟล์ซ้ำ (สว่าง)"><br><sub>ไฟล์ซ้ำ — เลือกเก็บ 1 ไฟล์ต่อกลุ่มให้อัตโนมัติ</sub> | <img src="docs/screens/dark/types.png" alt="ชนิดไฟล์ (มืด)"><br><sub>ชนิดไฟล์ — ไฟล์ประเภทไหนเยอะสุด</sub> |
+| <img src="docs/screens/guide/drives.png" alt="ไดรฟ์ (สว่าง)"><br><sub>ไดรฟ์ — สีแดง = ใกล้เต็ม</sub> | <img src="docs/screens/dark/sizes.png" alt="ช่วงขนาด (มืด)"><br><sub>ช่วงขนาด — ไฟล์เล็กเยอะหรือไฟล์ใหญ่ไม่กี่ตัว</sub> |
+
+<sub>ภาพถ่ายจากโฟลเดอร์ตัวอย่าง ชื่อไฟล์ ชื่อโฟลเดอร์ และ path เบลอไว้</sub>
 
 ---
 
@@ -266,4 +295,4 @@ GolfDisk.exe --scan D:\ --page dups --export xlsx --out dups.xlsx --lang en
 
 ไลบรารีที่ใช้ + license: [docs/third-party-licenses.md](docs/third-party-licenses.md) · ฟอนต์ Sarabun (SIL OFL) · ประวัติเวอร์ชัน: [CHANGELOG.md](CHANGELOG.md)
 
-**License:** [MIT](LICENSE) © 2026 golfwittawat
+**License:** [MIT](LICENSE) © 2026 GolfDisk

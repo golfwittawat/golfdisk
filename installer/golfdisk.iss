@@ -8,7 +8,7 @@
 AppId={{7B1C2E64-5A0D-4F3B-9C1E-47A0D1F6B2A9}
 AppName=GolfDisk
 AppVersion={#AppVersion}
-AppPublisher=golfwittawat
+AppPublisher=GolfDisk
 AppPublisherURL=https://github.com/golfwittawat/golfdisk
 AppSupportURL=https://github.com/golfwittawat/golfdisk/issues
 AppUpdatesURL=https://github.com/golfwittawat/golfdisk/releases

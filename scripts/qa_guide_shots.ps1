@@ -2,12 +2,13 @@
 # so no company file names, IPs, share names, drive labels or serial numbers reach the guide.
 # ASCII only (rule 7b).
 #
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\qa_guide_shots.ps1 [-Exe <GolfDisk.exe>]
+# Usage:  powershell -ExecutionPolicy Bypass -File scripts\qa_guide_shots.ps1 [-Exe <GolfDisk.exe>] [-Theme light|dark]
 # Output: docs\screens\guide\{drives,folders,search,types,sizes,dups,network,about}.png
 # Prints: GUIDE: <n>/8
 param(
     [string]$Exe = '',
-    [string]$Sample = 'D:\GolfDiskDemo'
+    [string]$Sample = 'D:\GolfDiskDemo',
+    [ValidateSet('light', 'dark')] [string]$Theme = 'light'
 )
 
 $ErrorActionPreference = 'Continue'
@@ -19,7 +20,8 @@ if (-not $Exe) {
 }
 if (-not (Test-Path $Exe)) { throw "GolfDisk.exe not found: $Exe" }
 $py = Join-Path $root 'crates\core\tests\py\blur_regions.py'
-$out = Join-Path $root 'docs\screens\guide'
+# light = the guide set; dark = extra pictures for the README gallery
+$out = if ($Theme -eq 'light') { Join-Path $root 'docs\screens\guide' } else { Join-Path $root 'docs\screens\dark' }
 New-Item -ItemType Directory -Force $out | Out-Null
 
 # 1. build the sample folder (only ever created fresh, only removed when it is the one we made)
@@ -34,18 +36,25 @@ try {
     foreach ($p in 'drives', 'folders', 'search', 'types', 'sizes', 'dups', 'network', 'about') {
         $png = Join-Path $out "$p.png"
         Remove-Item $png -ErrorAction SilentlyContinue
-        $a = @('--page', $p, '--theme', 'light', '--lang', 'th', '--shot', $png)
+        $a = @('--page', $p, '--theme', $Theme, '--lang', 'th', '--shot', $png)
         if ($needScan -contains $p) { $a = @('--scan', $Sample) + $a }
         if ($p -eq 'dups') { $a += '--find-dups' }
         & $Exe @a | Out-Null
         if (-not (Test-Path $png)) { Write-Host "MISSING $p"; continue }
-        # real machine data on these two pages: blur it (boxes are for the 1280x800 window)
-        if ($p -eq 'drives') {
-            python $py $png '346,408,520,430' '346,488,520,510' '346,568,520,590' '346,648,520,670' '346,728,520,750' '1160,616,1248,638'
+        # Blur real machine data (drives, network) and every file/folder name and path
+        # (CEO asked 12 Dec 2026). Boxes are for the 1280 px wide window, top-anchored.
+        $pathBar = '365,16,661,42'
+        $boxes = switch ($p) {
+            'drives'  { @('332,408,520,430', '332,488,520,510', '332,568,520,590', '332,648,520,670', '332,728,520,750', '1160,616,1248,638') }
+            'network' { @('274,188,796,566') }
+            'folders' { @($pathBar, '240,214,352,234', '250,284,466,524', '968,562,1140,698') }
+            'search'  { @($pathBar, '280,242,540,712', '544,242,800,712') }
+            'types'   { @($pathBar) }
+            'sizes'   { @($pathBar) }
+            'dups'    { @($pathBar, '278,350,412,374', '278,384,640,474', '278,493,408,517', '278,526,640,586') }
+            default   { @() }
         }
-        if ($p -eq 'network') {
-            python $py $png '274,188,796,566'
-        }
+        if ($boxes.Count) { python $py $png @boxes }
         $ok++
     }
 } finally {
