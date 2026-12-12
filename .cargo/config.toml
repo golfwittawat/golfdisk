@@ -1,0 +1,4 @@
+# Build output on D: to keep C: free. Remove this file (or change the path) if your PC has no D: drive.
+[build]
+target-dir = "D:/golfdisk-target"
+

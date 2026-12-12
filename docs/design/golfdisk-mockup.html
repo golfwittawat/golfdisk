@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="th" data-skin="glass" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GolfDisk — mockup (A ฟ้าพาสเทล / B Flat Industrial)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GolfDisk mockup · 11 ธ.ค. 2569
+   สีมาจาก ui-kit จริง (ห้ามนึกเอง):
+   A = projects/_template/ui-kit/sky-pastel-glass/theme/index.css
+   B = projects/_template/ui-kit/flat-industrial/theme/index.css
+   กฎสี TEXT: สว่าง ink #000 · มืด ink #fff · label #475569
+   ============================================================ */
+
+/* ---------- A: ฟ้าพาสเทล (sky-pastel-glass) ---------- */
+html[data-skin="glass"] {
+  --page:#e8f1f7; --grid:rgba(15,23,42,.045);
+  --panel:rgba(255,255,255,.72); --panel-solid:#f3f9fd; --line:rgba(255,255,255,.9); --hair:rgba(15,23,42,.08);
+  --ink:#000000; --dim:#1e293b; --mute:#475569;
+  --accent:#0284c7; --accent-2:#06b6d4; --accent-glow:rgba(2,132,199,.35); --accent-sk:#d4ecfa;
+  --good:#16a34a; --bad:#e11d48; --warn:#d97706; --good-sk:#d7f5e7; --warn-sk:#fdf0d5; --bad-sk:#ffe1e7;
+  --edge-hi:rgba(255,255,255,.95); --edge-lo:rgba(8,30,60,.08); --tint-shadow:rgba(2,132,199,.26);
+  --soft: inset 0 1px 0 var(--edge-hi), inset 0 -2px 4px rgba(8,30,60,.07), 0 1px 2px rgba(8,30,60,.08), 0 10px 20px -10px rgba(8,30,60,.3);
+  --card-shadow: inset 0 1.5px 0 var(--edge-hi), inset 0 -1px 0 var(--edge-lo), 0 1px 2px rgba(8,30,60,.06), 0 10px 20px -8px rgba(8,30,60,.14), 0 28px 48px -22px var(--tint-shadow);
+  --radius:22px; --radius-s:14px; --pill:999px;
+  --font:'IBM Plex Sans Thai', system-ui, 'Segoe UI', sans-serif;
+}
+html[data-skin="glass"][data-theme="dark"] {
+  --page:#06111d; --grid:rgba(255,255,255,.035);
+  --panel:rgba(18,44,70,.72); --panel-solid:#0b1d2e; --line:rgba(255,255,255,.10); --hair:rgba(255,255,255,.08);
+  --ink:#ffffff; --dim:#f1f5f9; --mute:#a9b4c8;
+  --accent:#2f8fd6; --accent-2:#22d3ee; --accent-glow:rgba(56,189,248,.45); --accent-sk:#123a5a;
+  --good:#34d399; --bad:#fb7185; --warn:#fbbf24; --good-sk:#0f3d31; --warn-sk:#43300a; --bad-sk:#4a1424;
+  --edge-hi:rgba(255,255,255,.22); --edge-lo:rgba(0,0,0,.5); --tint-shadow:rgba(14,165,233,.38);
+  --soft: inset 0 1px 0 var(--edge-hi), inset 0 -2px 4px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.4), 0 12px 22px -10px rgba(0,0,0,.7);
+  --card-shadow: inset 0 1.5px 0 var(--edge-hi), inset 0 -1px 0 var(--edge-lo), 0 10px 20px -8px rgba(0,0,0,.5), 0 28px 48px -22px var(--tint-shadow);
+}
+
+/* ---------- B: Flat Industrial ---------- */
+html[data-skin="flat"] {
+  --page:rgb(245 247 250); --grid:transparent;
+  --panel:rgb(255 255 255); --panel-solid:rgb(255 255 255); --line:rgb(226 232 240); --hair:rgb(226 232 240);
+  --ink:rgb(0 0 0); --dim:rgb(15 23 42); --mute:rgb(71 85 105);
+  --accent:rgb(3 105 161); --accent-2:rgb(3 105 161); --accent-glow:transparent; --accent-sk:rgb(3 105 161 / .10);
+  --good:rgb(21 128 61); --warn:rgb(180 83 9); --bad:rgb(190 18 60);
+  --good-sk:rgb(21 128 61 / .10); --warn-sk:rgb(180 83 9 / .10); --bad-sk:rgb(190 18 60 / .10);
+  --soft:none; --card-shadow:none;
+  --radius:6px; --radius-s:4px; --pill:4px;
+  --font:'Sarabun', system-ui, 'Segoe UI', sans-serif;
+}
+html[data-skin="flat"][data-theme="dark"] {
+  --page:rgb(11 15 22); --panel:rgb(18 24 33); --panel-solid:rgb(18 24 33); --line:rgb(35 45 59); --hair:rgb(35 45 59);
+  --ink:rgb(255 255 255); --dim:rgb(241 245 249); --mute:rgb(154 169 189);
+  --accent:rgb(56 189 248); --accent-2:rgb(56 189 248); --accent-sk:rgb(56 189 248 / .12);
+  --good:rgb(52 211 153); --warn:rgb(251 191 36); --bad:rgb(248 113 113);
+  --good-sk:rgb(52 211 153 / .12); --warn-sk:rgb(251 191 36 / .12); --bad-sk:rgb(248 113 113 / .12);
+}
+
+/* ---------- โครงร่วม ---------- */
+* { box-sizing:border-box }
+html, body { margin:0; height:100% }
+body { font-family:var(--font); font-size:14px; color:var(--ink); background-color:var(--page);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:96px 96px; }
+html[data-skin="glass"] body::before { content:''; position:fixed; left:-8vw; top:-6vw; width:46vw; height:46vw; border-radius:50%;
+  filter:blur(60px); opacity:.45; pointer-events:none; background:radial-gradient(circle at 30% 30%,#38bdf8,#0284c7 45%,transparent 70%) }
+html[data-skin="glass"] body::after { content:''; position:fixed; right:-6vw; bottom:-4vw; width:40vw; height:40vw; border-radius:50%;
+  filter:blur(60px); opacity:.35; pointer-events:none; background:radial-gradient(circle at 60% 40%,#2dd4bf,#38bdf8 40%,#a5f3fc 70%,transparent 75%) }
+
+.app { position:relative; z-index:1; display:grid; grid-template-rows:auto 1fr auto; height:100vh }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--card-shadow) }
+html[data-skin="glass"] .card { backdrop-filter:blur(18px) saturate(150%) }
+html[data-skin="flat"] .card.st-ok   { box-shadow: inset 3px 0 0 var(--good) }
+html[data-skin="flat"] .card.st-warn { box-shadow: inset 3px 0 0 var(--warn) }
+html[data-skin="flat"] .card.st-bad  { box-shadow: inset 3px 0 0 var(--bad) }
+
+/* แถบบน: แบรนด์ + ช่องสแกน (รวมไว้แถวเดียว) */
+.top { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid var(--hair) }
+html[data-skin="glass"] .top { background:color-mix(in srgb,var(--panel) 70%,transparent); backdrop-filter:blur(14px) }
+html[data-skin="flat"] .top { background:var(--panel) }
+.logo { width:38px; height:38px; display:grid; place-items:center; font-weight:700; color:#fff; flex:none }
+html[data-skin="glass"] .logo { border-radius:50%; background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),transparent 32%),linear-gradient(135deg,var(--accent),#06b6d4);
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),0 8px 18px -6px var(--accent-glow) }
+html[data-skin="flat"] .logo { border-radius:6px; background:var(--accent) }
+.brand b { display:block; font-size:17px; line-height:1.1 }
+.brand span { font-size:11.5px; color:var(--mute) }
+.scanbox { flex:1; display:flex; align-items:center; gap:8px; max-width:760px; margin-left:18px }
+.inp { font:inherit; color:var(--ink); background:var(--panel-solid); border:1px solid var(--line); border-radius:var(--pill);
+  padding:8px 14px; outline:none; box-shadow:inset 0 1px 2px rgba(8,30,60,.08) }
+html[data-skin="flat"] .inp { box-shadow:none }
+.inp:focus { border-color:var(--accent) }
+.scanbox .inp.path { flex:1 }
+.btn { font:inherit; font-weight:600; color:var(--dim); background:var(--panel); border:1px solid var(--line); border-radius:var(--pill);
+  padding:8px 14px; cursor:pointer; box-shadow:var(--soft); white-space:nowrap }
+.btn:hover { border-color:var(--accent) }
+.btn.primary { color:#fff; border-color:transparent; background:var(--accent) }
+html[data-skin="glass"] .btn.primary { background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.06) 48%,transparent 52%),linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(5,40,80,.3),0 10px 22px -8px var(--accent-glow) }
+.btn.danger { color:var(--bad) }
+.btn.sm { padding:5px 10px; font-size:12.5px }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:var(--pill); overflow:hidden; background:var(--panel) }
+.seg button { font:inherit; font-size:12.5px; font-weight:600; border:0; background:transparent; color:var(--mute); padding:6px 10px; cursor:pointer }
+.seg button.on { background:var(--accent); color:#fff }
+.tools { display:flex; align-items:center; gap:8px; margin-left:auto }
+
+/* เนื้อหา: เมนูซ้ายแบ่งหมวด + พื้นที่ทำงาน */
+.body { display:grid; grid-template-columns:220px minmax(0,1fr); min-height:0 }
+.nav { padding:16px 12px; border-right:1px solid var(--hair); overflow:auto; display:flex; flex-direction:column; gap:2px }
+html[data-skin="flat"] .nav { background:var(--panel) }
+.nav h6 { margin:14px 10px 6px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); font-weight:700 }
+.nav h6:first-child { margin-top:0 }
+.nav a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-s); color:var(--dim); text-decoration:none; font-weight:500; cursor:pointer }
+.nav a .ic { width:22px; text-align:center; font-size:15px }
+.nav a .n { margin-left:auto; font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums }
+.nav a:hover { background:var(--accent-sk) }
+.nav a.on { color:var(--accent); background:var(--accent-sk); font-weight:700 }
+html[data-skin="flat"] .nav a.on { box-shadow:inset 3px 0 0 var(--accent); border-radius:0 4px 4px 0 }
+.nav .foot { margin-top:auto; padding:12px 10px 0; font-size:11.5px; color:var(--mute); border-top:1px solid var(--hair) }
+
+.work { padding:18px 22px; overflow:auto; min-width:0 }
+.page { display:none } .page.on { display:block }
+.ph { display:flex; align-items:flex-end; gap:12px; margin-bottom:14px }
+.ph h1 { margin:0; font-size:21px }
+.ph p { margin:2px 0 0; color:var(--mute); font-size:13px }
+.ph .acts { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap }
+
+/* แถบตัวกรอง (พับได้) */
+.filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 14px; margin-bottom:14px }
+.filters label { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--dim) }
+.filters .inp { padding:6px 12px; width:150px }
+.crumb { display:flex; align-items:center; gap:4px; font-size:13px; color:var(--mute); margin-bottom:10px; flex-wrap:wrap }
+.crumb a { color:var(--accent); cursor:pointer; padding:2px 6px; border-radius:6px } .crumb a:hover { background:var(--accent-sk) }
+
+/* กล่องตัวเลขสรุป */
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px }
+.kpi { padding:14px 16px }
+.kpi small { display:block; color:var(--mute); font-size:12px; font-weight:600 }
+.kpi b { display:block; font-size:24px; line-height:1.3; font-variant-numeric:tabular-nums }
+html[data-skin="flat"] .kpi small { text-transform:uppercase; letter-spacing:.06em; font-size:10.5px }
+
+/* หน้าไดรฟ์: รายการแนวนอน + แผงขวา */
+.split { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:14px; align-items:start }
+.drives { display:grid; gap:10px }
+.drive { display:grid; grid-template-columns:44px minmax(0,1fr) 210px auto; align-items:center; gap:14px; padding:12px 16px; cursor:pointer }
+.drive.sel { outline:2px solid var(--accent); outline-offset:-2px }
+.drive .di { width:44px; height:44px; display:grid; place-items:center; font-size:20px; border-radius:12px; background:var(--accent-sk) }
+html[data-skin="flat"] .drive .di { border-radius:4px }
+.drive h3 { margin:0; font-size:15px } .drive h3 span { color:var(--mute); font-weight:500 }
+.tags { display:flex; gap:6px; margin-top:4px }
+.tag { font-size:11px; padding:1px 8px; border-radius:var(--pill); background:var(--accent-sk); color:var(--accent); font-weight:600 }
+.meter { height:9px; border-radius:var(--pill); background:var(--hair); overflow:hidden }
+.meter i { display:block; height:100%; border-radius:inherit; background:var(--accent) }
+html[data-skin="glass"] .meter i { background:linear-gradient(180deg,rgba(255,255,255,.45),transparent 55%),linear-gradient(90deg,var(--accent),var(--accent-2)) }
+.meter i.warn { background:var(--warn) } .meter i.bad { background:var(--bad) }
+.meter-cap { display:flex; justify-content:space-between; font-size:12px; color:var(--mute); margin-top:4px; font-variant-numeric:tabular-nums }
+.pct { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; min-width:52px; text-align:right }
+.pct.warn { color:var(--warn) } .pct.bad { color:var(--bad) }
+.side { padding:16px }
+.side h3 { margin:0 0 8px; font-size:16px }
+.kv { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; margin-top:10px }
+.kv span { color:var(--mute) } .kv b { text-align:right; font-weight:600 }
+
+/* ตาราง */
+.tablebox { padding:4px 0 0; overflow:hidden }
+.tblhead { display:flex; align-items:center; gap:8px; padding:10px 14px }
+.tblhead h3 { margin:0; font-size:15px }
+.tblhead .r { margin-left:auto; display:flex; gap:6px }
+table { width:100%; border-collapse:collapse; font-size:13px }
+th { text-align:left; font-size:12px; font-weight:600; color:var(--dim); padding:8px 12px; background:color-mix(in srgb,var(--accent-sk) 50%,transparent); white-space:nowrap; cursor:pointer }
+html[data-skin="flat"] th { text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; color:var(--mute) }
+td { padding:7px 12px; border-top:1px solid var(--hair); white-space:nowrap; font-variant-numeric:tabular-nums }
+tbody tr:hover { background:color-mix(in srgb,var(--accent) 6%,transparent) }
+tbody tr.sel { background:var(--accent-sk) }
+td.num, th.num { text-align:right }
+td.m { color:var(--mute) }
+.tw { cursor:pointer; color:var(--mute); display:inline-block; width:14px }
+.bar { display:inline-block; width:110px; height:7px; border-radius:var(--pill); background:var(--hair); overflow:hidden; vertical-align:middle }
+.bar i { display:block; height:100%; background:var(--accent) }
+.chk { accent-color:var(--accent) }
+
+/* กราฟ */
+.chart { padding:14px 16px }
+.chart h3 { margin:0 0 8px; font-size:15px }
+.stack { display:flex; height:16px; border-radius:var(--pill); overflow:hidden; margin:8px 0 12px }
+.stack i { display:block; height:100% }
+.legend { display:grid; gap:6px; font-size:12.5px }
+.legend div { display:grid; grid-template-columns:12px 1fr auto; gap:8px; align-items:center }
+.legend i { width:10px; height:10px; border-radius:3px }
+.legend b { font-weight:600; font-variant-numeric:tabular-nums }
+.donut { display:block; margin:6px auto }
+
+/* ไฟล์ซ้ำ */
+.dupgroup { margin-bottom:10px; overflow:hidden }
+.dupgroup .gh { display:flex; align-items:center; gap:10px; padding:10px 14px; font-size:13px; border-bottom:1px solid var(--hair) }
+.dupgroup .gh b { font-size:14px }
+.dupgroup .gh .waste { margin-left:auto; color:var(--warn); font-weight:700 }
+.keep { font-size:11px; font-weight:700; color:var(--good); background:var(--good-sk); padding:1px 8px; border-radius:var(--pill) }
+
+/* แถบล่าง */
+.status { display:flex; align-items:center; gap:16px; padding:7px 18px; font-size:12px; color:var(--mute); border-top:1px solid var(--hair) }
+html[data-skin="flat"] .status { background:var(--panel) }
+.status .lamp { width:8px; height:8px; border-radius:50%; background:var(--good); display:inline-block; margin-right:6px }
+.status .prog { width:160px }
+.status .r { margin-left:auto }
+
+/* ป็อบอัพ 90% (กฎ workspace) */
+.mbg { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:rgba(15,18,40,.32) }
+html[data-skin="glass"] .mbg { backdrop-filter:blur(8px) }
+.mbg[hidden] { display:none }
+.modal { width:90vw; height:90vh; display:flex; flex-direction:column; background:var(--panel-solid); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 30px 60px -20px rgba(0,0,0,.45) }
+.modal header { display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid var(--hair) }
+.modal header h3 { margin:0 }
+.modal header .btn { margin-left:auto }
+.modal .mb { flex:1; overflow:auto; padding:18px 20px }
+.modal footer { display:flex; gap:8px; justify-content:flex-end; align-items:center; padding:12px 20px; border-top:1px solid var(--hair) }
+.modal footer .hint { margin-right:auto; color:var(--mute); font-size:12.5px }
+.warnbox { padding:12px 14px; border-radius:var(--radius-s); background:var(--warn-sk); color:var(--ink); font-size:13px; margin-bottom:12px }
+.warnbox.bad { background:var(--bad-sk) }
+
+/* แถบสลับแบบ (เฉพาะ mockup) */
+.mockbar { position:fixed; right:16px; bottom:48px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 10px;
+  background:#111827; color:#fff; border-radius:10px; font:12.5px system-ui; box-shadow:0 10px 30px rgba(0,0,0,.35) }
+.mockbar button { font:inherit; border:1px solid #374151; background:#1f2937; color:#fff; padding:5px 10px; border-radius:6px; cursor:pointer }
+.mockbar button.on { background:#0284c7; border-color:#0284c7 }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== แถบบน ===== -->
+  <header class="top">
+    <div class="logo">G</div>
+    <div class="brand"><b>GolfDisk</b><span data-t="tagline">ส่องพื้นที่ดิสก์ · หาไฟล์ใหญ่ · เคลียร์ไฟล์ซ้ำ</span></div>
+    <div class="scanbox">
+      <select class="inp" style="width:auto"><option>C:</option><option selected>D:</option><option>E:</option><option>F: Data</option><option>H: SSD256</option></select>
+      <input class="inp path" value="D:\Photo-IT">
+      <button class="btn" title="เลือกโฟลเดอร์">📁</button>
+      <button class="btn primary" onclick="fakeScan()">▶ <span data-t="scan">สแกน</span></button>
+    </div>
+    <div class="tools">
+      <div class="seg" id="unit"><button class="on">อัตโนมัติ</button><button>KB</button><button>MB</button><button>GB</button></div>
+      <button class="btn" onclick="openModal('export')">⇪ <span data-t="export">ส่งออก</span></button>
+      <button class="btn" onclick="openModal('settings')">⚙</button>
+      <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="btn" onclick="toggleTheme()">◐</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ===== เมนูซ้ายแบ่งหมวด ===== -->
+    <nav class="nav" id="nav">
+      <h6 data-t="g1">ภาพรวม</h6>
+      <a data-p="drives" class="on"><span class="ic">🖴</span><span data-t="drives">ไดรฟ์</span><span class="n">6</span></a>
+      <a data-p="folders"><span class="ic">🗂</span><span data-t="folders">ขนาดโฟลเดอร์</span></a>
+      <h6 data-t="g2">วิเคราะห์ไฟล์</h6>
+      <a data-p="search"><span class="ic">🔎</span><span data-t="search">ค้นหาไฟล์</span><span class="n">826</span></a>
+      <a data-p="types"><span class="ic">🧩</span><span data-t="types">ชนิดไฟล์</span><span class="n">14</span></a>
+      <a data-p="sizes"><span class="ic">📶</span><span data-t="sizes">ช่วงขนาด</span></a>
+      <a data-p="dups"><span class="ic">⧉</span><span data-t="dups">ไฟล์ซ้ำ</span><span class="n">23</span></a>
+      <h6 data-t="g3">เครือข่ายและระบบ</h6>
+      <a data-p="network"><span class="ic">🖧</span><span data-t="network">ไดรฟ์เครือข่าย</span><span class="n">0</span></a>
+      <a data-p="about"><span class="ic">ⓘ</span><span data-t="about">เกี่ยวกับ</span></a>
+      <div class="foot">GolfDisk v0.1 · Windows<br>Rust + egui</div>
+    </nav>
+
+    <main class="work">
+      <!-- ===== 1 ไดรฟ์ ===== -->
+      <section class="page on" id="p-drives">
+        <div class="ph"><div><h1>ไดรฟ์ทั้งหมด</h1><p>ฮาร์ดดิสก์ ไดรฟ์ถอดได้ และไดรฟ์เครือข่ายในเครื่องนี้</p></div>
+          <div class="acts"><button class="btn" onclick="go('network')">🖧 แมปไดรฟ์เครือข่าย</button><button class="btn">⟳ รีเฟรช</button></div></div>
+        <div class="kpis">
+          <div class="card kpi"><small>จำนวนไดรฟ์</small><b>6</b></div>
+          <div class="card kpi"><small>ความจุรวม</small><b>3,025.26 GB</b></div>
+          <div class="card kpi st-ok"><small>ว่างรวม</small><b style="color:var(--good)">543.76 GB</b></div>
+          <div class="card kpi st-bad"><small>ไดรฟ์ที่ใกล้เต็ม (≥ 90%)</small><b style="color:var(--bad)">4</b></div>
+        </div>
+        <div class="split">
+          <div class="drives" id="driveList"></div>
+          <div class="card side" id="driveSide"></div>
+        </div>
+      </section>
+
+      <!-- ===== 2 ขนาดโฟลเดอร์ ===== -->
+      <section class="page" id="p-folders">
+        <div class="ph"><div><h1>ขนาดโฟลเดอร์</h1><p>ต้นไม้โฟลเดอร์เรียงตามขนาด · ดับเบิลคลิกเพื่อเจาะลง</p></div>
+          <div class="acts"><button class="btn sm">⊟ ยุบทั้งหมด</button><button class="btn sm">⊞ ขยายทั้งหมด</button><button class="btn sm">ชั้น 1</button><button class="btn sm">ชั้น 2</button><button class="btn sm">ชั้น 3</button></div></div>
+        <div class="card filters">
+          <label>ตัวกรอง <input class="inp" value="*.*"></label>
+          <select class="inp" style="width:auto"><option>ชุดสำเร็จรูป: ทั้งหมด</option><option>รูปภาพ</option><option>วิดีโอ</option><option>เอกสาร</option><option>โปรแกรม</option><option>ไฟล์บีบอัด</option></select>
+          <label><input type="checkbox" class="chk" checked> รวมโฟลเดอร์ย่อย</label>
+          <label><input type="checkbox" class="chk" checked> รวมไฟล์ซ่อน</label>
+          <label>ใหญ่กว่า <input class="inp" style="width:80px" placeholder="MB"></label>
+          <label>แก้ไขก่อน <input class="inp" type="date" style="width:140px"></label>
+        </div>
+        <div class="crumb"><a>D:</a>›<a>Photo-IT</a></div>
+        <div class="split">
+          <div class="card tablebox">
+            <table><thead><tr><th>โฟลเดอร์</th><th></th><th class="num">ขนาด</th><th class="num">ใช้จริงบนดิสก์</th><th class="num">ไฟล์</th><th class="num">% ของแม่</th><th>แก้ไขล่าสุด</th></tr></thead>
+            <tbody id="folderRows"></tbody></table>
+          </div>
+          <div class="card chart"><h3>สัดส่วนในโฟลเดอร์นี้</h3>
+            <div class="seg" style="margin-bottom:8px"><button class="on">ขนาด</button><button>จำนวนไฟล์</button></div>
+            <svg class="donut" id="donut" width="200" height="200"></svg>
+            <div class="stack" id="stack"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3 ค้นหาไฟล์ ===== -->
+      <section class="page" id="p-search">
+        <div class="ph"><div><h1>ค้นหาไฟล์</h1><p>ไฟล์ทั้งหมดจากผลสแกนล่าสุด เรียงตามขนาด · เลือกหลายไฟล์แล้วลบ/ย้าย/คัดลอกได้</p></div>
+          <div class="acts"><input class="inp" placeholder="ค้นชื่อไฟล์…" style="width:220px"><button class="btn">📋 คัดลอกไป…</button><button class="btn">➜ ย้ายไป…</button><button class="btn danger" onclick="openModal('delete')">🗑 ลบที่เลือก (3)</button></div></div>
+        <div class="card tablebox"><table><thead><tr><th><input type="checkbox" class="chk"></th><th>ชื่อไฟล์</th><th>โฟลเดอร์</th><th class="num">ขนาด ▼</th><th class="num">ใช้จริง</th><th class="num">สูญเปล่า</th><th>ชนิด</th><th>แก้ไขล่าสุด</th><th>เข้าถึงล่าสุด</th></tr></thead>
+        <tbody id="fileRows"></tbody></table></div>
+      </section>
+
+      <!-- ===== 4 ชนิดไฟล์ ===== -->
+      <section class="page" id="p-types">
+        <div class="ph"><div><h1>ชนิดไฟล์</h1><p>สถิติตามนามสกุล · คลิกแถวเพื่อดูไฟล์ชนิดนั้นในหน้าค้นหา</p></div></div>
+        <div class="split">
+          <div class="card tablebox"><table><thead><tr><th>นามสกุล</th><th>หมวด</th><th class="num">จำนวน</th><th class="num">ขนาดเฉลี่ย</th><th class="num">ขนาดรวม ▼</th><th class="num">ใช้จริง</th><th class="num">สูญเปล่า</th><th></th></tr></thead><tbody id="typeRows"></tbody></table></div>
+          <div class="card chart"><h3>ขนาดตามหมวด</h3><svg class="donut" id="donut2" width="200" height="200"></svg><div class="legend" id="legend2"></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 5 ช่วงขนาด ===== -->
+      <section class="page" id="p-sizes">
+        <div class="ph"><div><h1>ช่วงขนาดไฟล์</h1><p>จำนวนไฟล์และพื้นที่รวมในแต่ละช่วงขนาด</p></div></div>
+        <div class="card chart" id="sizeChart"></div>
+      </section>
+
+      <!-- ===== 6 ไฟล์ซ้ำ ===== -->
+      <section class="page" id="p-dups">
+        <div class="ph"><div><h1>ไฟล์ซ้ำ</h1><p>ใช้ไฟล์จากผลสแกนล่าสุด · ระบบติ๊กเก็บไว้ 1 ไฟล์ต่อกลุ่มให้อัตโนมัติ</p></div>
+          <div class="acts"><button class="btn">เลือกเก็บ: ไฟล์ใหม่สุด ▾</button><button class="btn danger" onclick="openModal('delete')">🗑 ลบที่เลือก (31 ไฟล์ · 412 MB)</button></div></div>
+        <div class="card filters">
+          <b style="font-size:13px">เงื่อนไข</b>
+          <label><input type="checkbox" class="chk" checked> เนื้อหาเหมือนกัน (hash)</label>
+          <label><input type="checkbox" class="chk" checked> ขนาดเท่ากัน</label>
+          <label><input type="checkbox" class="chk"> ชื่อเหมือนกัน</label>
+          <label><input type="checkbox" class="chk"> วันที่เหมือนกัน</label>
+          <label><input type="checkbox" class="chk"> ชื่อคล้ายกัน</label>
+          <label><input type="checkbox" class="chk" checked> ข้ามไฟล์ว่าง</label>
+          <label><input type="checkbox" class="chk"> ตัวพิมพ์เล็ก-ใหญ่ต้องตรง</label>
+          <button class="btn primary" style="margin-left:auto">🔎 ค้นหาไฟล์ซ้ำ</button>
+        </div>
+        <div class="kpis">
+          <div class="card kpi"><small>กลุ่มไฟล์ซ้ำ</small><b>23</b></div>
+          <div class="card kpi"><small>ไฟล์ทั้งหมดในกลุ่ม</small><b>54</b></div>
+          <div class="card kpi st-warn"><small>พื้นที่ที่คืนได้</small><b style="color:var(--warn)">412.6 MB</b></div>
+          <div class="card kpi"><small>เวลาที่ใช้</small><b>1.8 s</b></div>
+        </div>
+        <div id="dupList"></div>
+      </section>
+
+      <!-- ===== 7 ไดรฟ์เครือข่าย ===== -->
+      <section class="page" id="p-network">
+        <div class="ph"><div><h1>ไดรฟ์เครือข่าย</h1><p>แมป / ตัดการเชื่อมต่อไดรฟ์แชร์ (\\server\share)</p></div></div>
+        <div class="split">
+          <div class="card tablebox"><div class="tblhead"><h3>ที่แมปอยู่</h3></div>
+            <table><thead><tr><th>ไดรฟ์</th><th>ที่อยู่</th><th>สถานะ</th><th class="num">ว่าง</th><th></th></tr></thead>
+            <tbody><tr><td colspan="5" class="m" style="text-align:center;padding:30px">ยังไม่มีไดรฟ์เครือข่าย</td></tr></tbody></table></div>
+          <div class="card side"><h3>แมปไดรฟ์ใหม่</h3>
+            <div style="display:grid;gap:10px;margin-top:10px;font-size:13px">
+              <label>อักษรไดรฟ์ <select class="inp" style="width:100%"><option>Z:</option><option>Y:</option><option>X:</option></select></label>
+              <label>ที่อยู่ <input class="inp" style="width:100%" placeholder="\\server\share"></label>
+              <label>ชื่อผู้ใช้ (ไม่บังคับ) <input class="inp" style="width:100%"></label>
+              <label>รหัสผ่าน <input class="inp" type="password" style="width:100%"></label>
+              <label><input type="checkbox" class="chk" checked> เชื่อมต่อใหม่เมื่อเข้าระบบ</label>
+              <button class="btn primary">เชื่อมต่อ</button>
+              <small style="color:var(--mute)">รหัสส่งให้ Windows โดยตรง GolfDisk ไม่เก็บไว้</small>
+            </div></div>
+        </div>
+      </section>
+
+      <!-- ===== 8 เกี่ยวกับ ===== -->
+      <section class="page" id="p-about">
+        <div class="card side" style="max-width:640px">
+          <div style="display:flex;gap:14px;align-items:center"><div class="logo" style="width:56px;height:56px;font-size:24px">G</div>
+            <div><h2 style="margin:0">GolfDisk</h2><div style="color:var(--mute)">เวอร์ชัน 0.1.0 · Windows 10/11 (x64)</div></div></div>
+          <div class="kv"><span>ภาษา</span><b>Rust + egui</b><span>ขนาดโปรแกรม</span><b>ไฟล์ .exe เดียว ไม่ต้องติดตั้ง</b><span>บรรทัดคำสั่ง</span><b>--scan --page --export --lang --theme</b><span>ข้อมูลที่ส่งออกนอกเครื่อง</span><b>ไม่มี</b></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== แถบล่าง ===== -->
+  <footer class="status">
+    <span><span class="lamp"></span><span id="stText">สแกนเสร็จ</span></span>
+    <span>868 รายการ · 826 ไฟล์ · 0.4 s</span>
+    <span class="meter prog"><i id="stProg" style="width:100%"></i></span>
+    <span class="r">ขนาด 160.01 MB · สูญเปล่า 1.62 MB · Cluster 4 KB</span>
+  </footer>
+</div>
+
+<!-- ===== ป็อบอัพ ===== -->
+<div class="mbg" id="mbg" hidden onclick="if(event.target===this)closeModal()">
+  <div class="modal"><header><h3 id="mTitle"></h3><button class="btn" onclick="closeModal()">✕</button></header>
+  <div class="mb" id="mBody"></div><footer id="mFoot"></footer></div>
+</div>
+
+<!-- แถบสลับแบบ: เฉพาะ mockup ไม่อยู่ในโปรแกรมจริง -->
+<div class="mockbar">แบบ:
+  <button class="on" data-skin="glass">A ฟ้าพาสเทล</button><button data-skin="flat">B Flat Industrial</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const PAL = ['#0284c7','#06b6d4','#16a34a','#d97706','#e11d48','#7c3aed','#64748b'];
+
+/* ---- ข้อมูลตัวอย่าง (ตัวเลขไดรฟ์จากเครื่องบ้านจริง 10 ธ.ค.) ---- */
+const DRIVES = [
+  {l:'C:',n:'',fs:'NTFS',kind:'SSD',cap:465.14,free:191.17,serial:'3803-8DEC',cl:'4 KB'},
+  {l:'D:',n:'',fs:'NTFS',kind:'SSD',cap:195.3,free:23.69,serial:'A21C-04F1',cl:'4 KB'},
+  {l:'E:',n:'',fs:'NTFS',kind:'HDD',cap:736.2,free:51.7,serial:'5E0B-77A2',cl:'4 KB'},
+  {l:'F:',n:'Data',fs:'NTFS',kind:'SSD',cap:930.62,free:74.99,serial:'C9D4-1B30',cl:'4 KB'},
+  {l:'G:',n:'Google Drive',fs:'FAT32',kind:'คลาวด์',cap:465.14,free:181.61,serial:'—',cl:'4 KB'},
+  {l:'H:',n:'SSD256',fs:'exFAT',kind:'USB',cap:232.88,free:20.59,serial:'60D6-9CB0',cl:'128 KB'},
+];
+const FOLDERS = [
+  {n:'D:\\Photo-IT',lv:0,sz:160.01,f:826,p:100,open:1},
+  {n:'(ไฟล์ในโฟลเดอร์นี้)',lv:1,sz:62.37,f:169,p:39},
+  {n:'Icons',lv:1,sz:58.64,f:534,p:36.6,kids:1},
+  {n:'รูปสวยๆ',lv:1,sz:20.52,f:79,p:12.8},
+  {n:'photo',lv:1,sz:7.85,f:38,p:4.9},
+  {n:'Photofac',lv:1,sz:7.71,f:30,p:4.8},
+  {n:'template',lv:1,sz:2.64,f:8,p:1.7},
+  {n:'DemoIT',lv:1,sz:0.27,f:36,p:0.2,kids:1},
+];
+const FILES = [
+  ['banner_full.psd','D:\\Photo-IT','24.8 MB','24.8 MB','2 KB','PSD','03/09/2569','10/12/2569',1],
+  ['team_2025.jpg','D:\\Photo-IT\\รูปสวยๆ','8.1 MB','8.1 MB','1 KB','JPG','14/02/2569','09/12/2569',1],
+  ['team_2025 (1).jpg','D:\\Photo-IT\\photo','8.1 MB','8.1 MB','1 KB','JPG','14/02/2569','14/02/2569',1],
+  ['icons_pack.zip','D:\\Photo-IT\\Icons','6.4 MB','6.4 MB','3 KB','ZIP','22/11/2568','22/11/2568',0],
+  ['factory_line.png','D:\\Photo-IT\\Photofac','3.9 MB','3.9 MB','1 KB','PNG','05/06/2569','10/12/2569',0],
+  ['logo_master.ai','D:\\Photo-IT\\template','1.7 MB','1.7 MB','3 KB','AI','01/01/2569','08/12/2569',0],
+  ['demo.mp4','D:\\Photo-IT\\DemoIT','0.2 MB','0.2 MB','2 KB','MP4','30/07/2568','30/07/2568',0],
+];
+const TYPES = [['.png','รูปภาพ',512,'0.11 MB',58.2],['.jpg','รูปภาพ',201,'0.30 MB',61.0],['.psd','รูปภาพ',3,'9.1 MB',27.4],['.zip','บีบอัด',4,'1.9 MB',7.7],['.ai','เอกสาร',5,'0.7 MB',3.4],['.svg','รูปภาพ',88,'0.02 MB',1.6],['.mp4','วิดีโอ',2,'0.12 MB',0.24],['อื่นๆ','อื่นๆ',11,'0.04 MB',0.47]];
+const DUPS = [
+  {n:'team_2025.jpg',sz:'8.1 MB',w:'8.1 MB',files:[['D:\\Photo-IT\\รูปสวยๆ\\team_2025.jpg','14/02/2569',1],['D:\\Photo-IT\\photo\\team_2025 (1).jpg','14/02/2569',0]]},
+  {n:'logo_white.png',sz:'412 KB',w:'824 KB',files:[['D:\\Photo-IT\\Icons\\logo_white.png','02/03/2569',1],['D:\\Photo-IT\\template\\logo_white.png','02/03/2569',0],['D:\\Photo-IT\\DemoIT\\logo_white.png','02/03/2569',0]]},
+];
+
+/* ---- วาด ---- */
+const sev = p => p>=90?'bad':p>=80?'warn':'';
+let selDrive = 0;
+function renderDrives(){
+  $('#driveList').innerHTML = DRIVES.map((d,i)=>{const used=100-Math.round(d.free/d.cap*100),s=sev(used);
+    return `<div class="card drive ${i===selDrive?'sel':''} ${s?'st-'+s:'st-ok'}" onclick="selDrive=${i};renderDrives()">
+      <div class="di">🖴</div><div><h3>${d.l} <span>${d.n}</span></h3><div class="tags"><span class="tag">${d.kind}</span><span class="tag">${d.fs}</span></div></div>
+      <div><div class="meter"><i class="${s}" style="width:${used}%"></i></div><div class="meter-cap"><span>ว่าง ${d.free} GB</span><span>${d.cap} GB</span></div></div>
+      <div class="pct ${s}">${used}%</div></div>`}).join('');
+  const d=DRIVES[selDrive],used=+(d.cap-d.free).toFixed(2),p=Math.round(used/d.cap*100);
+  $('#driveSide').innerHTML = `<h3>🖴 ${d.l} ${d.n}</h3><svg class="donut" id="dd" width="180" height="180"></svg>
+    <div class="legend"><div><i style="background:${PAL[0]}"></i>ใช้ไป<b>${used} GB</b></div><div><i style="background:var(--hair)"></i>ว่าง<b>${d.free} GB</b></div></div>
+    <div class="kv"><span>ชนิด</span><b>${d.kind}</b><span>ระบบไฟล์</span><b>${d.fs}</b><span>Serial</span><b>${d.serial}</b><span>ความจุ</span><b>${d.cap} GB</b><span>Cluster</span><b>${d.cl}</b></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" onclick="go('folders')">สแกนไดรฟ์นี้</button><button class="btn">เปิดใน Explorer</button></div>`;
+  donut('#dd',[[used,PAL[0]],[d.free,'var(--hair)']],p+'%','ใช้ไป',180);
+}
+function renderFolders(){
+  $('#folderRows').innerHTML = FOLDERS.map((f,i)=>`<tr class="${i===0?'sel':''}"><td style="padding-left:${12+f.lv*22}px"><span class="tw">${f.open?'▾':f.kids?'▸':''}</span>${f.lv?'📁':'🗂'} ${f.n}</td>
+    <td><span class="bar"><i style="width:${f.p}%;background:${PAL[i%PAL.length]}"></i></span></td><td class="num">${f.sz.toFixed(2)} MB</td><td class="num m">${(f.sz*1.01).toFixed(2)} MB</td><td class="num">${f.f}</td><td class="num">${f.p.toFixed(1)} %</td><td class="m">10/12/2569</td></tr>`).join('');
+  const parts=FOLDERS.slice(1).map((f,i)=>[f.sz,PAL[i%PAL.length],f.n]);
+  donut('#donut',parts.map(x=>[x[0],x[1]]),'160.01 MB','รวม',200);
+  $('#stack').innerHTML = parts.map(x=>`<i style="width:${x[0]/160.01*100}%;background:${x[1]}"></i>`).join('');
+  $('#legend').innerHTML = parts.map(x=>`<div><i style="background:${x[1]}"></i>${x[2]}<b>${x[0].toFixed(2)} MB</b></div>`).join('');
+}
+function renderFiles(){
+  $('#fileRows').innerHTML = FILES.map(f=>`<tr class="${f[8]?'sel':''}"><td><input type="checkbox" class="chk" ${f[8]?'checked':''}></td><td>📄 ${f[0]}</td><td class="m">${f[1]}</td><td class="num">${f[2]}</td><td class="num m">${f[3]}</td><td class="num m">${f[4]}</td><td>${f[5]}</td><td class="m">${f[6]}</td><td class="m">${f[7]}</td></tr>`).join('');
+}
+function renderTypes(){
+  const max=Math.max(...TYPES.map(t=>t[4]));
+  $('#typeRows').innerHTML = TYPES.map((t,i)=>`<tr><td><b>${t[0]}</b></td><td class="m">${t[1]}</td><td class="num">${t[2]}</td><td class="num">${t[3]}</td><td class="num">${t[4].toFixed(2)} MB</td><td class="num m">${(t[4]*1.01).toFixed(2)} MB</td><td class="num m">${(t[4]*.01).toFixed(2)} MB</td><td><span class="bar"><i style="width:${t[4]/max*100}%;background:${PAL[i%PAL.length]}"></i></span></td></tr>`).join('');
+  const cats={};TYPES.forEach(t=>cats[t[1]]=(cats[t[1]]||0)+t[4]);
+  const arr=Object.entries(cats).map(([k,v],i)=>[v,PAL[i],k]);
+  donut('#donut2',arr.map(x=>[x[0],x[1]]),'14','ชนิด',200);
+  $('#legend2').innerHTML = arr.map(x=>`<div><i style="background:${x[1]}"></i>${x[2]}<b>${x[0].toFixed(1)} MB</b></div>`).join('');
+}
+function renderSizes(){
+  const B=[['0 B (ว่าง)',4,0],['1–10 KB',96,0.4],['10–100 KB',388,14.2],['100 KB–1 MB',271,79.6],['1–10 MB',64,40.1],['10–100 MB',3,25.7],['100 MB–1 GB',0,0],['≥ 1 GB',0,0]];
+  const m=Math.max(...B.map(b=>b[1]));
+  $('#sizeChart').innerHTML = `<h3>จำนวนไฟล์ตามช่วงขนาด</h3><div style="display:grid;gap:10px;margin-top:12px">`+B.map((b,i)=>`<div style="display:grid;grid-template-columns:130px 1fr 70px 90px;gap:12px;align-items:center;font-size:13px">
+    <span>${b[0]}</span><span class="meter" style="height:14px"><i style="width:${b[1]/m*100}%;background:${PAL[i%PAL.length]}"></i></span><b class="num" style="text-align:right">${b[1]}</b><span class="m" style="text-align:right;color:var(--mute)">${b[2]} MB</span></div>`).join('')+`</div>`;
+}
+function renderDups(){
+  $('#dupList').innerHTML = DUPS.map(g=>`<div class="card dupgroup"><div class="gh">⧉ <b>${g.n}</b><span style="color:var(--mute)">${g.files.length} ไฟล์ · ไฟล์ละ ${g.sz}</span><span class="waste">คืนได้ ${g.w}</span></div>
+    <table><tbody>${g.files.map(f=>`<tr><td style="width:30px"><input type="checkbox" class="chk" ${f[2]?'':'checked'}></td><td>${f[0]}</td><td class="m">${f[1]}</td><td>${f[2]?'<span class="keep">เก็บไว้</span>':''}</td></tr>`).join('')}</tbody></table></div>`).join('');
+}
+function donut(sel,parts,big,small,size){
+  const r=size/2-14,c=2*Math.PI*r,sum=parts.reduce((a,p)=>a+p[0],0);let off=0;
+  $(sel).innerHTML = parts.map(p=>{const len=p[0]/sum*c,s=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p[1]}" stroke-width="22" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=len;return s}).join('')
+   + `<text x="50%" y="48%" text-anchor="middle" style="font:700 18px var(--font);fill:var(--ink)">${big}</text><text x="50%" y="60%" text-anchor="middle" style="font:12px var(--font);fill:var(--mute)">${small}</text>`;
+}
+
+/* ---- นำทาง ---- */
+function go(p){ $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p)); $$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p)); }
+$$('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+$$('#unit button').forEach(b=>b.onclick=()=>{$$('#unit button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+function toggleTheme(){ const h=document.documentElement; h.dataset.theme = h.dataset.theme==='dark'?'light':'dark'; }
+function toggleLang(){ $('#langBtn').textContent = $('#langBtn').textContent==='EN'?'TH':'EN'; }
+$$('.mockbar button').forEach(b=>b.onclick=()=>{document.documentElement.dataset.skin=b.dataset.skin;$$('.mockbar button').forEach(x=>x.classList.toggle('on',x===b))});
+function fakeScan(){ let p=0;$('#stText').textContent='กำลังสแกน…';const t=setInterval(()=>{p+=7;$('#stProg').style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(t);$('#stText').textContent='สแกนเสร็จ'}},60); }
+
+/* ---- ป็อบอัพ ---- */
+const MODALS = {
+  delete:['ยืนยันการลบ 3 ไฟล์ (41.0 MB)',
+    `<div class="warnbox">ค่าเริ่มต้น: <b>ย้ายลงถังขยะ (Recycle Bin)</b> กู้คืนได้ · ทุกไฟล์ที่ลบจะถูกจดลง log</div>
+     <div class="warnbox bad">กด <b>Shift</b> ค้างตอนคลิก "ลบ" = <b>ลบถาวร กู้คืนไม่ได้</b> (ปุ่มจะเปลี่ยนเป็นสีแดงให้เห็น)</div>
+     <table><tbody>${FILES.filter(f=>f[8]).map(f=>`<tr><td>📄 ${f[1]}\\${f[0]}</td><td class="num">${f[2]}</td></tr>`).join('')}</tbody></table>`,
+    `<span class="hint">log: %APPDATA%\\GolfDisk\\deleted_YYYYMMDD.csv</span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn primary">🗑 ย้ายลงถังขยะ</button>`],
+  export:['ส่งออกผลสแกน',
+    `<div style="display:grid;gap:12px;max-width:520px">
+      <label>ข้อมูล <select class="inp" style="width:100%"><option>หน้าปัจจุบัน (ขนาดโฟลเดอร์)</option><option>ไฟล์ทั้งหมด</option><option>ชนิดไฟล์</option><option>ไฟล์ซ้ำ</option></select></label>
+      <div class="seg"><button class="on">CSV</button><button>HTML</button><button>Text</button><button>XML</button><button>Excel (.xlsx)</button><button>คลิปบอร์ด</button></div>
+      <label><input type="checkbox" class="chk" checked> ใส่หัวคอลัมน์</label></div>`,
+    `<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn primary">บันทึกไฟล์…</button>`],
+  settings:['ตั้งค่า',
+    `<div style="display:grid;gap:12px;max-width:520px;font-size:13px">
+      <label>ภาษา <select class="inp" style="width:100%"><option>ไทย</option><option>English</option></select></label>
+      <label>ธีม <select class="inp" style="width:100%"><option>ตามระบบ</option><option>สว่าง</option><option>มืด</option></select></label>
+      <label><input type="checkbox" class="chk" checked> ข้ามโฟลเดอร์ระบบ (Windows, $Recycle.Bin, System Volume Information)</label>
+      <label><input type="checkbox" class="chk"> ตาม junction / symlink</label>
+      <label>จำนวนเธรดสแกน <input class="inp" type="number" value="8" style="width:100px"></label>
+      <label><input type="checkbox" class="chk" checked> ลบไฟล์ = ย้ายลงถังขยะเป็นค่าเริ่มต้น</label></div>`,
+    `<button class="btn" onclick="closeModal()">ปิด</button><button class="btn primary">บันทึก</button>`],
+};
+function openModal(k){ const m=MODALS[k]; $('#mTitle').textContent=m[0]; $('#mBody').innerHTML=m[1]; $('#mFoot').innerHTML=m[2]; $('#mbg').hidden=false; }
+function closeModal(){ $('#mbg').hidden=true; }
+
+renderDrives(); renderFolders(); renderFiles(); renderTypes(); renderSizes(); renderDups();
+</script>
+</body>
+</html>
